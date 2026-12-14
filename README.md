@@ -19,6 +19,11 @@ The mobile-first dashboard supports:
 - Store open/closed switch, displayed hours, supported hostels, delivery fee and minimum order.
 - Homepage copy, announcement, branding, category list, footer and support phone.
 
+### Overview reporting and appearance
+The overview shows orders placed today, all active orders, and separate delivered-today and cancelled-today counts. Delivered revenue has independent Per day, Weekly, Monthly and Total filters. Reports use India calendar time (`Asia/Kolkata`): midnight to midnight, Monday–Sunday weeks and calendar months. Revenue and completed/cancelled counts use the terminal status timestamp (`updated_at`), so an order placed before midnight and delivered after midnight earns revenue on the delivery day. Revenue includes the order total and delivery fee, excludes cancellations, and is aggregated across the entire database, regardless of order pagination. No database migration is required.
+
+The storefront, checkout, sign-in and manager share a yellow-and-green palette. The sun/moon button switches light and dark appearance; the first visit follows the device preference, and an explicit choice is saved on that browser. Interaction and panel animations respect reduced-motion preferences.
+
 ## Live infrastructure
 Neon project: `wild-unit-54915958` in Singapore. Production branch: `br-aged-waterfall-azczqkah`; isolated checkout test branch: `br-restless-math-az9xnsg4`. Database: `raatkarason`. Product-image bucket: `product-images`. All credentials stay in hosting secrets.
 
